@@ -1,24 +1,19 @@
 {
-  "name": "clinica-veterinaria",
-  "version": "2.0.0",
-  "description": "Sistema Web de Gerenciamento de Clínica Veterinária",
-  "main": "src/server.js",
+  "name": "frontend-react",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "build:react": "npm --prefix frontend-react install && npm --prefix frontend-react run build"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
-  "license": "ISC",
   "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "express-handlebars": "^7.1.2",
-    "express-session": "^1.18.0",
-    "sequelize": "^6.37.3",
-    "sqlite3": "^5.1.7"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.0"
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.2"
   }
 }
