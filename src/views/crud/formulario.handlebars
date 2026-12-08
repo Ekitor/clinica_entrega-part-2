@@ -1,0 +1,57 @@
+<h2 class="mb-3">{{tituloForm}}</h2>
+
+{{#if erros.length}}
+<div class="alert alert-danger">
+  <ul class="mb-0">
+    {{#each erros}}<li>{{this}}</li>{{/each}}
+  </ul>
+</div>
+{{/if}}
+
+<form method="POST" action="{{acao}}" class="card card-body shadow-sm">
+  <div class="row">
+    {{#each campos}}
+    <div class="col-md-{{col}} mb-3">
+      <label class="form-label" for="{{nome}}">{{rotulo}}{{#if obrigatorio}} *{{/if}}</label>
+
+      {{#if isMulti}}
+      <div class="border rounded p-2">
+        {{#each opcoes}}
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" name="{{campo}}" id="{{idHtml}}" value="{{valor}}" {{#if selecionado}}checked{{/if}}>
+          <label class="form-check-label" for="{{idHtml}}">{{rotulo}}</label>
+        </div>
+        {{else}}
+        <span class="text-muted">Nenhuma opção cadastrada.</span>
+        {{/each}}
+      </div>
+
+      {{else if isSelect}}
+      <select class="form-select" name="{{nome}}" id="{{nome}}" {{#if obrigatorio}}required{{/if}}>
+        <option value="">Selecione</option>
+        {{#each opcoes}}
+        <option value="{{valor}}" {{#if selecionado}}selected{{/if}}>{{rotulo}}</option>
+        {{/each}}
+      </select>
+
+      {{else if isTextarea}}
+      <textarea class="form-control" name="{{nome}}" id="{{nome}}" rows="3" {{#if obrigatorio}}required{{/if}}>{{valor}}</textarea>
+
+      {{else}}
+      <input type="{{tipoInput}}" class="form-control" name="{{nome}}" id="{{nome}}" value="{{valor}}"
+        {{#if placeholder}}placeholder="{{placeholder}}"{{/if}}
+        {{#if passo}}step="{{passo}}" min="0"{{/if}}
+        {{#if maxlength}}maxlength="{{maxlength}}"{{/if}}
+        {{#if obrigatorio}}required{{/if}}>
+      {{/if}}
+
+      {{#if ajuda}}<div class="form-text">{{ajuda}}</div>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a href="{{voltar}}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>

@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">{{recurso.titulo}}</h2>
+  <a href="{{recurso.novoUrl}}" class="btn btn-success">+ {{recurso.novo}}</a>
+</div>
+
+<div class="table-responsive shadow-sm">
+  <table class="table table-striped table-hover align-middle mb-0 bg-white">
+    <thead class="table-success">
+      <tr>
+        {{#each colunas}}<th>{{this}}</th>{{/each}}
+        <th class="text-end">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each linhas}}
+      <tr>
+        {{#each celulas}}<td>{{this}}</td>{{/each}}
+        <td class="text-end text-nowrap">
+          <a href="{{editarUrl}}" class="btn btn-sm btn-outline-primary">Editar</a>
+          <form method="POST" action="{{excluirUrl}}" class="d-inline" onsubmit="return confirm('Deseja realmente excluir este registro?')">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="{{totalColunas}}" class="text-center text-muted py-4">Nenhum registro cadastrado.</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

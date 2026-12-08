@@ -1,0 +1,18 @@
+body {
+  background-color: #f4f7f5;
+}
+
+.card-menu {
+  border: none;
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-menu:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
